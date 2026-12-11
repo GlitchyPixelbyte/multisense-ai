@@ -91,7 +91,7 @@ def _classify_exception(exc: Exception, api_key: str, model_name: str) -> Gemini
         status_code = getattr(exc, "code", None)
         if status_code in (401, 403) or "api key not valid" in lower_msg or "permission_denied" in lower_msg:
             return InvalidAPIKeyError(
-                "Gemini API authentication failed (401/403). Verify that your GEMINI_API_KEY in `.env` is valid and active."
+                "Gemini API authentication failed (401/403). Verify that your GEMINI_API_KEY (in .env, Vercel/host environment variables, or the sidebar Session API Key field) is valid and active."
             )
         if status_code == 404 or "not found" in lower_msg:
             return ModelConfigurationError(

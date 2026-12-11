@@ -224,3 +224,41 @@ def test_prompt_lab_cancel_clears_selections_and_preserves_original(tmp_path: Pa
     assert at.session_state["plab_man_chk_man_t1_s2"] is False
     assert at.session_state["plab_original_prompt"] == original_prompt_text
     assert at.session_state["plab_improved_prompt"] == ""
+
+
+def test_ws_uploader_state_transitions_and_inline_media() -> None:
+    import base64
+    from utils.cloud_io import UploadedMemoryFile, apply_ws_uploader_action
+
+    sample_b64 = base64.b64encode(b"hello-multisense").decode("ascii")
+    second_b64 = base64.b64encode(b"second-file").decode("ascii")
+
+    # Single-file set
+    stored = apply_ws_uploader_action(
+        [],
+        {"op": "set", "items": [{"id": "f1", "name": "note.txt", "type": "text/plain", "data_b64": sample_b64}]},
+        multiple=False,
+    )
+    assert len(stored) == 1
+    assert stored[0].name == "note.txt"
+    assert stored[0].getvalue() == b"hello-multisense"
+
+    # Multi-file add, remove, clear + ignore invalid base64
+    multi = apply_ws_uploader_action(
+        stored,
+        {
+            "op": "add",
+            "items": [
+                {"id": "f2", "name": "img.png", "type": "image/png", "data_b64": second_b64},
+                {"id": "bad", "name": "bad.bin", "data_b64": "not!!valid!!b64"},
+            ],
+        },
+        multiple=True,
+    )
+    assert [f.name for f in multi] == ["note.txt", "img.png"]
+
+    after_rm = apply_ws_uploader_action(multi, {"op": "remove", "id": "f1"}, multiple=True)
+    assert [f.name for f in after_rm] == ["img.png"]
+
+    cleared = apply_ws_uploader_action(after_rm, {"op": "clear"}, multiple=True)
+    assert cleared == []

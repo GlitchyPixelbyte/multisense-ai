@@ -13,6 +13,7 @@ from modules.export_manager import (
     export_pdf_report_bytes,
 )
 from modules.schemas import AnalysisResult, ValidationRecord
+from utils.cloud_io import blob_download_button
 from utils.ui_theme import render_styled_table
 
 
@@ -143,37 +144,37 @@ def render_analysis_results(
     xlsx_bytes = export_excel_workbook_bytes([result], val_list)
     pdf_bytes = export_pdf_report_bytes([result], val_list)
 
-    b1.download_button(
+    blob_download_button(
         "Download JSON",
         data=json_bytes,
         file_name=f"{result.analysis_id}_analysis.json",
         mime="application/json",
         key=f"{key_prefix}_dl_json_{result.analysis_id}",
-        width="stretch",
+        container=b1,
     )
-    b2.download_button(
+    blob_download_button(
         "Download CSV",
         data=csv_bytes,
         file_name=f"{result.analysis_id}_analysis.csv",
         mime="text/csv",
         key=f"{key_prefix}_dl_csv_{result.analysis_id}",
-        width="stretch",
+        container=b2,
     )
-    b3.download_button(
+    blob_download_button(
         "Download Excel (.xlsx)",
         data=xlsx_bytes,
         file_name=f"{result.analysis_id}_workbook.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
         key=f"{key_prefix}_dl_xlsx_{result.analysis_id}",
-        width="stretch",
+        container=b3,
     )
-    b4.download_button(
+    blob_download_button(
         "Download PDF Report",
         data=pdf_bytes,
         file_name=f"{result.analysis_id}_report.pdf",
         mime="application/pdf",
         key=f"{key_prefix}_dl_pdf_{result.analysis_id}",
-        width="stretch",
+        container=b4,
     )
 
     with st.expander("Inspect Raw Structured JSON", expanded=False):

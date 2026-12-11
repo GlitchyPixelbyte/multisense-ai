@@ -14,7 +14,9 @@ from config.settings import (
     SUPPORTED_DOCUMENT_EXTENSIONS,
     SUPPORTED_IMAGE_EXTENSIONS,
     SUPPORTED_TEXT_EXTENSIONS,
+    get_settings,
 )
+from utils.cloud_io import render_inline_image, ws_file_uploader
 from modules.document_processor import DocumentValidationError, ProcessedDocument, process_pdf_bytes, process_pdf_file
 from modules.gemini_client import GeminiClientError, process_input
 from modules.history_manager import HistoryManager
@@ -311,10 +313,11 @@ def _render_input_loader() -> tuple[InputType, Any, str]:
             key="plab_img_src_mode",
         )
         if src_mode == "Upload Image":
-            up = st.file_uploader(
+            up = ws_file_uploader(
                 "Upload an image to analyze and optimize prompts for",
                 type=list(SUPPORTED_IMAGE_EXTENSIONS),
                 key="plab_img_up",
+                max_size_mb=get_settings().max_file_size_mb,
             )
             if up:
                 try:
@@ -338,7 +341,11 @@ def _render_input_loader() -> tuple[InputType, Any, str]:
 
         if isinstance(payload, ProcessedImage):
             c_img, c_meta = st.columns([1, 1.4])
-            c_img.image(payload.image_bytes, caption=f"{payload.file_name} ({payload.width}x{payload.height}px)", width="stretch")
+            render_inline_image(
+                payload.image_bytes,
+                caption=f"{payload.file_name} ({payload.width}x{payload.height}px)",
+                container=c_img,
+            )
             with c_meta:
                 st.markdown(f"**Diagnostics:** `{payload.diagnostics_summary}`")
                 if payload.quality_issues:
@@ -368,7 +375,12 @@ def _render_input_loader() -> tuple[InputType, Any, str]:
                 except TextValidationError as exc:
                     st.error(str(exc))
         elif src_mode == "Upload .TXT File":
-            up = st.file_uploader("Upload a .txt file", type=list(SUPPORTED_TEXT_EXTENSIONS), key="plab_txt_up")
+            up = ws_file_uploader(
+                "Upload a .txt file",
+                type=list(SUPPORTED_TEXT_EXTENSIONS),
+                key="plab_txt_up",
+                max_size_mb=get_settings().max_text_size_mb,
+            )
             if up:
                 try:
                     payload = process_text_bytes(up.getvalue(), up.name)
@@ -393,7 +405,12 @@ def _render_input_loader() -> tuple[InputType, Any, str]:
             key="plab_doc_src_mode",
         )
         if src_mode == "Upload PDF":
-            up = st.file_uploader("Upload a PDF document", type=list(SUPPORTED_DOCUMENT_EXTENSIONS), key="plab_doc_up")
+            up = ws_file_uploader(
+                "Upload a PDF document",
+                type=list(SUPPORTED_DOCUMENT_EXTENSIONS),
+                key="plab_doc_up",
+                max_size_mb=get_settings().max_file_size_mb,
+            )
             if up:
                 try:
                     payload = process_pdf_bytes(up.getvalue(), up.name)
@@ -420,7 +437,7 @@ def _render_input_loader() -> tuple[InputType, Any, str]:
                 st.warning(w)
             c_pdf1, c_pdf2 = st.columns([1, 1.4])
             if payload.rendered_page_images:
-                c_pdf1.image(payload.rendered_page_images[0][1], caption="Page 1 Preview", width="stretch")
+                render_inline_image(payload.rendered_page_images[0][1], caption="Page 1 Preview", container=c_pdf1)
             else:
                 c_pdf1.info("Digital text PDF — page text extracted directly via PyMuPDF.")
             c_pdf2.text_area(
@@ -1063,19 +1080,24 @@ def _render_preset_v1_v2_v3_tab(hm: HistoryManager, api_key: str, model_name: st
             p = Path("sample_inputs/images/test1_clear_notice_photo.png")
             payload_for_lab = process_image_file(p)
             source_name = p.name
-            st.image(str(p), width=420)
+            render_inline_image(str(p), width=420)
         elif src_choice == "Sample Blurry Receipt":
             p = Path("sample_inputs/images/test2_receipt_blurry.jpg")
             payload_for_lab = process_image_file(p)
             source_name = p.name
-            st.image(str(p), width=360)
+            render_inline_image(str(p), width=360)
         else:
-            up = st.file_uploader("Upload image for 3-version comparison", type=list(SUPPORTED_IMAGE_EXTENSIONS), key="lab_img_up")
+            up = ws_file_uploader(
+                "Upload image for 3-version comparison",
+                type=list(SUPPORTED_IMAGE_EXTENSIONS),
+                key="lab_img_up",
+                max_size_mb=get_settings().max_file_size_mb,
+            )
             if up:
                 try:
                     payload_for_lab = process_image_bytes(up.getvalue(), up.name)
                     source_name = up.name
-                    st.image(up.getvalue(), width=400)
+                    render_inline_image(up.getvalue(), width=400)
                 except ImageValidationError as exc:
                     st.error(str(exc))
     elif lab_modality == "text":
@@ -1111,7 +1133,12 @@ def _render_preset_v1_v2_v3_tab(hm: HistoryManager, api_key: str, model_name: st
             payload_for_lab = process_pdf_file(p)
             source_name = p.name
         else:
-            up = st.file_uploader("Upload PDF for 3-version comparison", type=["pdf"], key="lab_doc_up")
+            up = ws_file_uploader(
+                "Upload PDF for 3-version comparison",
+                type=["pdf"],
+                key="lab_doc_up",
+                max_size_mb=get_settings().max_file_size_mb,
+            )
             if up:
                 try:
                     payload_for_lab = process_pdf_bytes(up.getvalue(), up.name)

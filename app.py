@@ -49,6 +49,7 @@ from modules.prompt_manager import (
 from modules.schemas import AnalysisResult, ValidationRecord, VerificationStatus
 from modules.text_processor import TextValidationError, ProcessedText, process_text_bytes, process_text_file, process_text_input
 from modules.validation import build_test_results_table, load_test_cases, run_test_case
+from utils.cloud_io import blob_download_button, render_inline_image, ws_file_uploader
 from utils.dashboard_view import render_dashboard_page
 from utils.landing_view import render_landing_page
 from utils.prompt_lab_view import render_prompt_lab_page
@@ -181,13 +182,13 @@ def _render_sidebar(hm: HistoryManager) -> str:
         if effective_key:
             st.success(f"API Key: Configured ({mask_api_key(effective_key)})")
         else:
-            st.warning("API Key: Not configured. Set `GEMINI_API_KEY` in `.env` or enter below.")
+            st.warning("API Key: Not configured. Enter a Session API Key below or set `GEMINI_API_KEY` in `.env` / host environment variables.")
 
         st.text_input(
             "Session API Key (optional, memory-only)",
             type="password",
             key="session_api_key",
-            help="Stored only in temporary session memory for this browser session; never written to logs or SQLite.",
+            help="Stored only in temporary session memory for this browser session; never written to git, logs, or SQLite.",
         )
 
         model_options = list(dict.fromkeys(st.session_state["discovered_models"] + [settings.gemini_model]))
@@ -248,11 +249,12 @@ def _render_image_analyzer(hm: HistoryManager) -> None:
 
     items_to_process: List[tuple[str, bytes]] = []
     if source_mode == "Upload Image(s)":
-        uploaded = st.file_uploader(
+        uploaded = ws_file_uploader(
             "Upload one or more images",
             type=list(SUPPORTED_IMAGE_EXTENSIONS),
             accept_multiple_files=True,
             key="img_uploader",
+            max_size_mb=get_settings().max_file_size_mb,
         )
         if uploaded:
             items_to_process = [(f.name, f.getvalue()) for f in uploaded]
@@ -306,7 +308,7 @@ def _render_image_analyzer(hm: HistoryManager) -> None:
             for proc in processed_images:
                 col_img, col_diag = st.columns([1, 1.3])
                 with col_img:
-                    st.image(proc.image_bytes, caption=f"{proc.file_name} ({proc.width}x{proc.height}px)", width="stretch")
+                    render_inline_image(proc.image_bytes, caption=f"{proc.file_name} ({proc.width}x{proc.height}px)")
                 with col_diag:
                     st.markdown(f"**Sharpness Score:** `{proc.sharpness_score:.1f}` | **Brightness:** `{proc.mean_brightness:.1f}/255` | **Contrast:** `{proc.contrast_std:.1f}`")
                     if proc.quality_issues:
@@ -384,11 +386,12 @@ def _render_text_analyzer(hm: HistoryManager) -> None:
             except TextValidationError as exc:
                 st.error(str(exc))
     elif source_mode == "Upload .TXT File(s)":
-        uploaded = st.file_uploader(
+        uploaded = ws_file_uploader(
             "Upload one or more .txt files",
             type=list(SUPPORTED_TEXT_EXTENSIONS),
             accept_multiple_files=True,
             key="txt_uploader",
+            max_size_mb=get_settings().max_text_size_mb,
         )
         if uploaded:
             for f in uploaded:
@@ -470,11 +473,12 @@ def _render_document_analyzer(hm: HistoryManager) -> None:
 
     raw_pdfs: List[tuple[str, bytes]] = []
     if source_mode == "Upload PDF File(s)":
-        uploaded = st.file_uploader(
+        uploaded = ws_file_uploader(
             "Upload one or more PDF documents",
             type=list(SUPPORTED_DOCUMENT_EXTENSIONS),
             accept_multiple_files=True,
             key="doc_uploader",
+            max_size_mb=get_settings().max_file_size_mb,
         )
         if uploaded:
             raw_pdfs = [(f.name, f.getvalue()) for f in uploaded]
@@ -715,14 +719,14 @@ def _render_validation_page(hm: HistoryManager) -> None:
         st.markdown("**Original Sample Source**")
         src_path = Path(selected_case["source_path"])
         if selected_case["input_type"] == "image" and src_path.exists():
-            st.image(str(src_path), caption=src_path.name, width="stretch")
+            render_inline_image(str(src_path), caption=src_path.name)
         elif selected_case["input_type"] == "text" and src_path.exists():
             st.text_area("Original Text File", value=src_path.read_text(encoding="utf-8"), height=240, disabled=True)
         elif selected_case["input_type"] == "document" and src_path.exists():
             pdf_preview = process_pdf_file(src_path, run_ocr_on_scanned=False)
             st.caption(f"Pages: {pdf_preview.page_count} | Extraction: {pdf_preview.extraction_status}")
             if pdf_preview.rendered_page_images:
-                st.image(pdf_preview.rendered_page_images[0][1], caption="Page 1 Preview", width="stretch")
+                render_inline_image(pdf_preview.rendered_page_images[0][1], caption="Page 1 Preview")
             else:
                 st.text_area("PDF Native Text Preview", value=pdf_preview.combined_marked_text[:1800], height=220, disabled=True)
 
@@ -924,33 +928,37 @@ def _render_export_page(hm: HistoryManager) -> None:
     pdf_bytes = export_pdf_report_bytes(selected_results, validations)
 
     d1, d2, d3, d4 = st.columns(4)
-    d1.download_button(
+    blob_download_button(
         "Download JSON",
         data=json_bytes,
         file_name=f"multisense_export_{ts_slug}.json",
         mime="application/json",
-        width="stretch",
+        key="exp_center_json",
+        container=d1,
     )
-    d2.download_button(
+    blob_download_button(
         "Download CSV",
         data=csv_bytes,
         file_name=f"multisense_export_{ts_slug}.csv",
         mime="text/csv",
-        width="stretch",
+        key="exp_center_csv",
+        container=d2,
     )
-    d3.download_button(
+    blob_download_button(
         "Download Excel (.xlsx)",
         data=xlsx_bytes,
         file_name=f"multisense_workbook_{ts_slug}.xlsx",
         mime="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        width="stretch",
+        key="exp_center_xlsx",
+        container=d3,
     )
-    d4.download_button(
+    blob_download_button(
         "Download PDF Report",
         data=pdf_bytes,
         file_name=f"multisense_report_{ts_slug}.pdf",
         mime="application/pdf",
-        width="stretch",
+        key="exp_center_pdf",
+        container=d4,
     )
 
     st.divider()
@@ -1014,11 +1022,10 @@ def _render_about_page() -> None:
     st.divider()
     st.markdown(
         """
-        ### `.env` Quick Setup Guide (For B.Tech Evaluation)
-        1. Copy `.env.example` to `.env` in the project root.
-        2. Obtain a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey) and paste it into `GEMINI_API_KEY=...`.
-        3. Keep `GEMINI_MODEL=gemini-3.5-flash-lite` (or set another supported model such as `gemini-3.8-flash`, `gemini-4-hydrogen`, `gemini-4-neon`, or `gemini-4-carbon`).
-        4. Run `streamlit run app.py`.
+        ### API Key & Deployment Setup Guide (Local & Vercel)
+        1. **Security note:** `.env` is intentionally listed in `.gitignore` and `.env.example` stays empty so live Gemini keys are never pushed to GitHub.
+        2. **Local setup:** Copy `.env.example` to `.env`, add `GEMINI_API_KEY=...` from [Google AI Studio](https://aistudio.google.com/apikey), keep `GEMINI_MODEL=gemini-3.5-flash-lite`, and run `streamlit run app.py`.
+        3. **Vercel / Cloud hosting:** Set `GEMINI_API_KEY` as a Sensitive/Encrypted Environment Variable in Vercel Project Settings (or enter a temporary **Session API Key** in the sidebar without saving to disk). File uploads and exports use pinned WebSocket & client-side Blob transfers for multi-instance stability.
         """
     )
 

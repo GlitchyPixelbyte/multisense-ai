@@ -250,3 +250,13 @@ With a valid `GEMINI_API_KEY` set in `.env` (or sidebar):
 - Optional batch folder watcher CLI for automated bulk processing.
 - Local open-weights vision-language model adapter (e.g., Ollama / vLLM) for fully offline sensitive-document processing.
 - Token usage and cost estimator alongside latency metrics.
+
+---
+
+## 16. Cloud Deployment (GitHub + Vercel Container)
+
+- **Secret Hygiene:** `.env` is intentionally listed in `.gitignore`, `.dockerignore`, and `.env.example` keeps `GEMINI_API_KEY=` blank so real credentials are never exposed in public GitHub commits or container layers.
+- **Vercel Hosting:** Configured via [`vercel.json`](vercel.json) (`"framework": "container"`) and [`Dockerfile`](Dockerfile) (Python 3.12 + Tesseract OCR, listening on `${PORT:-80}`).
+- **Environment Variables on Vercel:** Set `GEMINI_API_KEY` (Encrypted/Sensitive), `GEMINI_MODEL`, `DATABASE_PATH=/tmp/multisense.db`, and `EXPORTS_DIR=/tmp/multisense_exports` in Vercel Project Settings (plus optional session-only key override in the sidebar).
+- **Stateless Multi-Instance Resilience:** File uploads, image previews, and file exports run via WebSocket-backed components (`utils/cloud_io.py`), inline base64 data URIs, and client-side Blob downloads so multi-instance container routing never hits `/_stcore/upload_file` 400 or `/media` 404 errors.
+- **Cloud Storage Note:** In ephemeral container environments without an external database, SQLite under `/tmp/multisense.db` resets when containers recycle on cold starts; download JSON/CSV/XLSX/PDF exports to persist important results.
