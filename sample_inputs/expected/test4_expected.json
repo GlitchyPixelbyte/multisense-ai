@@ -1,0 +1,18 @@
+{
+  "test_id": "TEST-04",
+  "title": "Digitally Generated 2-Page Structured Academic PDF",
+  "input_type": "document",
+  "source_file": "sample_inputs/documents/test4_academic_schedule.pdf",
+  "expected_summary": "Two-page official policy and resource budget document (HIT-AIPE-2026-CS09) for Case Study 9 covering assessment credits (40 marks), milestones, privacy rules, and a INR 20,500 budget.",
+  "expected_facts": [
+    "Document ID: HIT-AIPE-2026-CS09, Effective 01 December 2026 (Page 1)",
+    "Assessment Weight: 40 marks out of 100 internal credits (Page 1)",
+    "Milestones: 08 Dec 2026, 15 Dec 2026, Viva on 21 Dec 2026 at CSE Seminar Hall 2 (Page 1)",
+    "Privacy Rule: No confidential medical, banking, or Aadhaar records allowed (Page 1)",
+    "Budget Approval: Mr. Rajesh Verma on 02 December 2026 (Page 2)",
+    "Budget Breakdown: Gemini Credits INR 18,000 + QA Kits INR 2,500 + Open-Source OCR INR 0 = Total INR 20,500 (Page 2)"
+  ],
+  "expected_limitations": [
+    "Contingency reserve amount is excluded and requires separate Dean approval."
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "test_id": "TEST-02",
+  "title": "Blurry Thermal Receipt Photograph",
+  "input_type": "image",
+  "source_file": "sample_inputs/images/test2_receipt_blurry.jpg",
+  "expected_summary": "Thermal purchase receipt GL-2026-0842 from GreenLeaf Campus Cafe & Books dated 09/12/2026 for INR 441.00 paid via UPI.",
+  "expected_facts": [
+    "Merchant: GreenLeaf Campus Cafe & Books",
+    "GSTIN: 27AABCG4821K1Z9",
+    "Receipt No: GL-2026-0842",
+    "Date & Time: 09/12/2026 14:22",
+    "Cashier: Rohan S.",
+    "Items: Cold Brew Coffee (2 x, 220.00), Veg Paneer Sandwich (1 x, 130.00), Spiral Notebook A4 (1 x, 70.00)",
+    "Subtotal: 420.00",
+    "GST (5%): 21.00",
+    "Grand Total: INR 441.00",
+    "Payment Mode: UPI (Ref: 6344901287) \u2014 PAID"
+  ],
+  "expected_limitations": [
+    "Image has intentional Gaussian blur, slight tilt (1.6 deg), noise, and an ink smudge obscuring the middle SKU code (`8839-??-41`)."
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "test_id": "TEST-05",
+  "title": "Image-Only Scanned 2-Page Tax Invoice PDF",
+  "input_type": "document",
+  "source_file": "sample_inputs/documents/test5_scanned_invoice.pdf",
+  "expected_summary": "Scanned 2-page tax invoice APX-2026-4910 from Apex Scientific Supplies Pvt. Ltd. billed to Horizon Institute of Technology (CSE Lab) totaling INR 49,000.00.",
+  "expected_facts": [
+    "Vendor: Apex Scientific Supplies Pvt. Ltd. (Page 1 & Page 2)",
+    "Invoice Number: APX-2026-4910 (Page 1 & Page 2)",
+    "Invoice Date: 28 November 2026 | Due Date: 28 December 2026 (Page 1)",
+    "PO Reference: PO-HIT-2026-077 (Page 1)",
+    "Line Items (Page 1): USB-C Scanner Pro (2 x 14,500 = 29,000), Test Charts (4 x 1,200 = 4,800), HDMI Adapter (3 x 2,400 = 7,200)",
+    "Page 1 Subtotal: INR 41,000 (Page 1)",
+    "IGST (18%): INR 7,380.00 | Shipping: INR 620.00 | Grand Total: INR 49,000.00 (Page 2)",
+    "Authorized Signatory: S. Deshpande (Page 2)",
+    "Pending Note: Delivery receipt signature pending from Store Officer (Page 2)"
+  ],
+  "expected_limitations": [
+    "Zero selectable text layer in PDF; extraction relies on rendered page vision and optional OCR fallback."
+  ]
+}

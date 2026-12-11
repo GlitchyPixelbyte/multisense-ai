@@ -1,0 +1,33 @@
+# Environment secrets
+.env
+.env.local
+.vercel/
+
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+venv/
+
+# Local SQLite databases
+*.db
+*.sqlite
+*.sqlite3
+database/*.db
+
+# Generated exports and temporary runtime files
+exports/*
+!exports/.gitkeep
+reports/generated/*
+tmp/
+*.tmp
+
+# OS / IDE metadata
+.DS_Store
+.vscode/
+.idea/

@@ -1,0 +1,19 @@
+{
+  "test_id": "TEST-03",
+  "title": "Plain-Text Project Memo with Internal Contradiction",
+  "input_type": "text",
+  "source_file": "sample_inputs/text/test3_project_memo.txt",
+  "expected_summary": "Status memo dated 10 December 2026 by Aarav Sharma detailing the Winter 2026 MultiSense AI pilot budget (INR 12,000), workstation readiness, and conflicting deadline dates.",
+  "expected_facts": [
+    "Date: 10 December 2026 (Paragraph 1)",
+    "Author: Aarav Sharma, Lead Student Coordinator (Paragraph 1)",
+    "Sanctioned API Budget: INR 12,000 for 150 sample submissions (Paragraph 2)",
+    "Rubric Oversight (Batch A & B): Dr. Kavita Nair (Paragraph 3)",
+    "Workstations: 18 with Python 3.11+, 6 missing Tesseract OCR binaries (Paragraph 4)",
+    "Inconsistency: Paragraph 3 states final deadline is 22 December 2026 at 05:00 PM IST, while Paragraph 5 demands submission before 19 December 2026.",
+    "Missing Info: Batch C reviewer is TBD and data retention policy addendum is not attached."
+  ],
+  "expected_limitations": [
+    "Memo lacks resolution on conflicting submission deadlines and omits Batch C reviewer identity."
+  ]
+}

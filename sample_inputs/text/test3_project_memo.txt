@@ -1,0 +1,11 @@
+Project Update Memo — MultiSense AI Campus Pilot
+Date: 10 December 2026
+Prepared by: Aarav Sharma (Lead Student Coordinator, B.Tech CSE)
+
+The Department of Computer Science has approved a pilot deployment of the MultiSense AI document review assistant for the Winter 2026 lab evaluation cycle. A total cloud API budget of INR 12,000 has been sanctioned for Gemini API inference and evaluation testing across 150 sample student submissions.
+
+According to the Academic Calendar Revision circulated on 05 December 2026, the final submission deadline for Case Study 9 is 22 December 2026 at 05:00 PM IST. Dr. Kavita Nair will oversee rubric validation for Batch A and Batch B.
+
+Hardware inventory checks indicate that 18 lab workstations already have Python 3.11+ installed, while 6 systems still lack local Tesseract OCR binaries. No separate GPU allocation is required because multimodal inference runs via the hosted Google Gemini API.
+
+Reminder to all teams: submit all Case Study 9 deliverables, including Excel exports and validation logs, before 19 December 2026. The faculty reviewer assigned to audit Batch C submissions has not yet been finalized (TBD), and the approved data retention policy addendum has not been attached to this memo.

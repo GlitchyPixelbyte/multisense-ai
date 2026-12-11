@@ -1,0 +1,23 @@
+{
+  "test_id": "TEST-01",
+  "title": "Clear Printed Notice Photograph",
+  "input_type": "image",
+  "source_file": "sample_inputs/images/test1_clear_notice_photo.png",
+  "expected_summary": "Event notice for TechNova 2026: Multimodal AI Symposium hosted by the CSE Department at Horizon Institute of Technology on 18 December 2026.",
+  "expected_facts": [
+    "Event Name: TechNova 2026: Multimodal AI Symposium",
+    "Event Date: 18 December 2026",
+    "Timings: 10:00 AM - 04:30 PM IST",
+    "Venue: Auditorium Block B, Main Campus",
+    "Registration Deadline: 14 December 2026",
+    "Registration Fee: INR 350",
+    "Faculty Coordinator: Dr. Ananya Deshmukh",
+    "Contact Email: symposium@horizon-tech.edu",
+    "Maximum Seats: 240 Participants",
+    "Speakers: Prof. Vikram Rao (10:30 AM) and Ms. Meera Kulkarni (01:30 PM)",
+    "Notice Reference ID: HIT-CSE-2026-119"
+  ],
+  "expected_limitations": [
+    "Does not list speaker institutional affiliations or payment portal URL."
+  ]
+}
