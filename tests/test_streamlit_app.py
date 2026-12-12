@@ -145,12 +145,19 @@ def test_landing_page_routes_theme_and_all_pages(tmp_path: Path, monkeypatch) ->
     assert "@media (max-width: 900px)" in dark_css
     assert '[data-testid="stRadioGroup"]' in dark_css
     assert "textarea:disabled" in dark_css
+    assert '[data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"])' in dark_css
+    assert "#2B1F0A" in dark_css
+    assert "#FEF3C7" in dark_css
+    assert '[data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"] p' in dark_css
 
-    # Switch back to Light mode and confirm Light tokens apply
+    # Switch back to Light mode and confirm Light tokens & primary button white text apply
     at.sidebar.radio[0].set_value("Light").run()
     assert not at.exception
     light_css = "\n".join(m.value for m in at.markdown)
     assert "#F4F7FB" in light_css
+    assert '[data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"] p' in light_css
+    assert "#FFFFFF" in light_css
+    assert "#78350F" in light_css
 
     # Verify Analyze Input sub-modes render without exceptions
     at.sidebar.radio[1].set_value("Analyze Input").run()

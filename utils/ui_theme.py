@@ -25,12 +25,13 @@ def get_theme_tokens(theme_mode: str = "Light") -> dict[str, str]:
             "bg_button_hover": "#213358",
             "bg_primary": "#2563EB",
             "bg_primary_hover": "#1D4ED8",
+            "text_on_primary": "#FFFFFF",
             "bg_selected": "rgba(56, 189, 248, 0.16)",
             "border": "#263656",
             "border_strong": "#3B527E",
             "text_primary": "#F1F5F9",
             "text_secondary": "#CBD5E1",
-            "text_muted": "#94A3B8",
+            "text_muted": "#A5B4CB",
             "accent": "#38BDF8",
             "accent_2": "#818CF8",
             "accent_soft": "rgba(56, 189, 248, 0.14)",
@@ -40,13 +41,25 @@ def get_theme_tokens(theme_mode: str = "Light") -> dict[str, str]:
             "token_str": "#86EFAC",
             "token_num": "#FDBA74",
             "token_punct": "#CBD5E1",
-            "warn_bg": "rgba(245, 158, 11, 0.16)",
+            "warn_bg": "#2B1F0A",
             "warn_border": "#F59E0B",
-            "warn_text": "#FDE68A",
-            "alert_info_bg": "rgba(56, 189, 248, 0.14)",
-            "alert_warn_bg": "rgba(245, 158, 11, 0.16)",
-            "alert_ok_bg": "rgba(34, 197, 94, 0.15)",
-            "alert_err_bg": "rgba(239, 68, 68, 0.18)",
+            "warn_text": "#FEF3C7",
+            "alert_info_bg": "#0E223D",
+            "alert_info_border": "#38BDF8",
+            "alert_info_text": "#E0F2FE",
+            "alert_info_icon": "#38BDF8",
+            "alert_warn_bg": "#2B1F0A",
+            "alert_warn_border": "#F59E0B",
+            "alert_warn_text": "#FEF3C7",
+            "alert_warn_icon": "#FBBF24",
+            "alert_ok_bg": "#0B291D",
+            "alert_ok_border": "#22C55E",
+            "alert_ok_text": "#DCFCE7",
+            "alert_ok_icon": "#4ADE80",
+            "alert_err_bg": "#331218",
+            "alert_err_border": "#EF4444",
+            "alert_err_text": "#FEE2E2",
+            "alert_err_icon": "#F87171",
             "table_header_bg": "#172540",
             "table_row_even": "#131E34",
             "table_row_hover": "#1B2A47",
@@ -69,12 +82,13 @@ def get_theme_tokens(theme_mode: str = "Light") -> dict[str, str]:
         "bg_button_hover": "#F1F5F9",
         "bg_primary": "#1D4ED8",
         "bg_primary_hover": "#1E40AF",
+        "text_on_primary": "#FFFFFF",
         "bg_selected": "rgba(29, 78, 216, 0.08)",
         "border": "#D5DFEC",
         "border_strong": "#94A3B8",
         "text_primary": "#0F172A",
         "text_secondary": "#334155",
-        "text_muted": "#64748B",
+        "text_muted": "#475569",
         "accent": "#1D4ED8",
         "accent_2": "#0284C7",
         "accent_soft": "rgba(29, 78, 216, 0.08)",
@@ -86,11 +100,23 @@ def get_theme_tokens(theme_mode: str = "Light") -> dict[str, str]:
         "token_punct": "#475569",
         "warn_bg": "#FFFBEB",
         "warn_border": "#F59E0B",
-        "warn_text": "#92400E",
+        "warn_text": "#78350F",
         "alert_info_bg": "#EFF6FF",
+        "alert_info_border": "#93C5FD",
+        "alert_info_text": "#1E3A8A",
+        "alert_info_icon": "#1D4ED8",
         "alert_warn_bg": "#FFFBEB",
-        "alert_ok_bg": "#F0FDF4",
+        "alert_warn_border": "#F59E0B",
+        "alert_warn_text": "#78350F",
+        "alert_warn_icon": "#D97706",
+        "alert_ok_bg": "#ECFDF5",
+        "alert_ok_border": "#6EE7B7",
+        "alert_ok_text": "#064E3B",
+        "alert_ok_icon": "#059669",
         "alert_err_bg": "#FEF2F2",
+        "alert_err_border": "#FCA5A5",
+        "alert_err_text": "#7F1D1D",
+        "alert_err_icon": "#DC2626",
         "table_header_bg": "#E8EFF8",
         "table_row_even": "#F8FAFC",
         "table_row_hover": "#EEF4FC",
@@ -217,10 +243,14 @@ def apply_theme(theme_mode: str = "Light") -> None:
         }}
         [data-testid="stCaptionContainer"],
         [data-testid="stCaptionContainer"] *,
+        [data-testid="stCaptionContainer"] [data-testid="stMarkdownContainer"],
+        [data-testid="stCaptionContainer"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stCaptionContainer"] [data-testid="stMarkdownContainer"] span,
         [data-testid="stImageCaption"],
         [data-testid="stImageCaption"] *,
         .stApp small {{
             color: {t['text_muted']} !important;
+            opacity: 1 !important;
         }}
         hr, [data-testid="stDivider"] {{
             border-color: {t['border']} !important;
@@ -282,24 +312,34 @@ def apply_theme(theme_mode: str = "Light") -> None:
 
         /* Labels, Radio, Checkbox & Inputs */
         [data-testid="stWidgetLabel"],
-        [data-testid="stWidgetLabel"] * {{
+        [data-testid="stWidgetLabel"] *,
+        [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stWidgetLabel"] [data-testid="stMarkdownContainer"] span {{
             color: {t['text_primary']} !important;
             font-weight: 500;
+            opacity: 1 !important;
         }}
         [data-testid="stRadio"] label,
         [data-testid="stRadio"] label *,
+        [data-testid="stRadio"] label [data-testid="stMarkdownContainer"] p,
         [data-testid="stRadioGroup"],
         [data-testid="stRadioGroup"] *,
+        [data-testid="stRadioGroup"] [data-testid="stMarkdownContainer"] p,
         [data-baseweb="radio"] *,
         [data-baseweb="checkbox"] *,
         [data-testid="stCheckbox"] label,
         [data-testid="stCheckbox"] label *,
+        [data-testid="stCheckbox"] label [data-testid="stMarkdownContainer"] p,
         [data-testid="stCheckBox"] label,
-        [data-testid="stCheckBox"] label * {{
+        [data-testid="stCheckBox"] label *,
+        [data-testid="stCheckBox"] label [data-testid="stMarkdownContainer"] p {{
             color: {t['text_secondary']} !important;
+            opacity: 1 !important;
         }}
         [data-testid="stRadio"] label:has(input:checked) *,
-        [data-testid="stCheckbox"] label:has(input:checked) * {{
+        [data-testid="stRadio"] label:has(input:checked) [data-testid="stMarkdownContainer"] p,
+        [data-testid="stCheckbox"] label:has(input:checked) *,
+        [data-testid="stCheckbox"] label:has(input:checked) [data-testid="stMarkdownContainer"] p {{
             color: {t['text_primary']} !important;
             font-weight: 600;
         }}
@@ -329,6 +369,14 @@ def apply_theme(theme_mode: str = "Light") -> None:
             color: {t['text_secondary']} !important;
             -webkit-text-fill-color: {t['text_secondary']} !important;
             opacity: 0.94 !important;
+        }}
+        [data-baseweb="input"] button,
+        [data-baseweb="input"] svg,
+        [data-testid="stNumberInput"] button,
+        [data-testid="stNumberInput"] svg {{
+            color: {t['text_secondary']} !important;
+            fill: {t['text_secondary']} !important;
+            background-color: transparent !important;
         }}
         input::placeholder, textarea::placeholder {{
             color: {t['text_muted']} !important;
@@ -383,8 +431,11 @@ def apply_theme(theme_mode: str = "Light") -> None:
         }}
         [role="option"] *,
         [role="dialog"] *,
+        [role="dialog"] [data-testid="stMarkdownContainer"] p,
         [data-testid="stPopoverBody"] *,
+        [data-testid="stPopoverBody"] [data-testid="stMarkdownContainer"] p,
         [data-testid="stTooltipContent"] *,
+        [data-testid="stTooltipContent"] [data-testid="stMarkdownContainer"] p,
         [data-testid="stMainMenuList"] * {{
             color: {t['text_primary']} !important;
         }}
@@ -406,25 +457,28 @@ def apply_theme(theme_mode: str = "Light") -> None:
             border-radius: 8px 8px 0 0 !important;
             transition: color 0.18s ease, background-color 0.18s ease;
         }}
-        [data-testid="stTabs"] [role="tab"] * {{
+        [data-testid="stTabs"] [role="tab"] *,
+        [data-testid="stTabs"] [role="tab"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stTabs"] [role="tab"] [data-testid="stMarkdownContainer"] span {{
             color: inherit !important;
         }}
         [data-testid="stTabs"] [role="tab"]:hover {{
             color: {t['text_primary']} !important;
             background-color: {t['bg_surface_alt']} !important;
         }}
-        [data-testid="stTabs"] [role="tab"][aria-selected="true"] {{
+        [data-testid="stTabs"] [role="tab"][aria-selected="true"],
+        [data-testid="stTabs"] [role="tab"][aria-selected="true"] [data-testid="stMarkdownContainer"] p {{
             color: {t['accent']} !important;
             background-color: {t['accent_soft']} !important;
             border-bottom: 2px solid {t['accent']} !important;
             font-weight: 600 !important;
         }}
 
-        /* Buttons (Hover, Focus, Active, Disabled) */
+        /* Buttons (Hover, Focus, Active, Disabled) — high specificity beats [data-testid="stMarkdownContainer"] p */
         [data-testid="stBaseButton-secondary"],
         [data-testid="stBaseButton-tertiary"],
         [data-testid="stDownloadButton"] button,
-        [data-testid="stFormSubmitButton"] button {{
+        [data-testid="stFormSubmitButton"] button:not([kind="primary"]) {{
             background-color: {t['bg_button']} !important;
             color: {t['text_primary']} !important;
             border: 1px solid {t['border']} !important;
@@ -434,7 +488,7 @@ def apply_theme(theme_mode: str = "Light") -> None:
         [data-testid="stBaseButton-secondary"]:hover:not(:disabled),
         [data-testid="stBaseButton-tertiary"]:hover:not(:disabled),
         [data-testid="stDownloadButton"] button:hover:not(:disabled),
-        [data-testid="stFormSubmitButton"] button:hover:not(:disabled) {{
+        [data-testid="stFormSubmitButton"] button:not([kind="primary"]):hover:not(:disabled) {{
             background-color: {t['bg_button_hover']} !important;
             border-color: {t['accent']} !important;
             transform: translateY(-1px);
@@ -447,19 +501,35 @@ def apply_theme(theme_mode: str = "Light") -> None:
             outline-offset: 2px;
         }}
         [data-testid="stBaseButton-secondary"] *,
+        [data-testid="stBaseButton-secondary"] p,
+        [data-testid="stBaseButton-secondary"] span,
+        [data-testid="stBaseButton-secondary"] [data-testid="stMarkdownContainer"],
+        [data-testid="stBaseButton-secondary"] [data-testid="stMarkdownContainer"] p,
         [data-testid="stBaseButton-tertiary"] *,
-        [data-testid="stDownloadButton"] button * {{
+        [data-testid="stBaseButton-tertiary"] p,
+        [data-testid="stBaseButton-tertiary"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stDownloadButton"] button *,
+        [data-testid="stDownloadButton"] button [data-testid="stMarkdownContainer"] p,
+        [data-testid="stFormSubmitButton"] button:not([kind="primary"]) [data-testid="stMarkdownContainer"] p {{
+            color: {t['text_primary']} !important;
+            -webkit-text-fill-color: {t['text_primary']} !important;
+        }}
+        [data-testid="stBaseButton-secondary"] svg,
+        [data-testid="stBaseButton-tertiary"] svg {{
+            fill: {t['text_primary']} !important;
             color: {t['text_primary']} !important;
         }}
         [data-testid="stBaseButton-primary"],
+        button[kind="primary"],
         [data-testid="stFormSubmitButton"] button[kind="primary"] {{
             background-color: {t['bg_primary']} !important;
-            border-color: {t['bg_primary']} !important;
-            color: #FFFFFF !important;
+            border: 1px solid {t['bg_primary']} !important;
+            color: {t['text_on_primary']} !important;
             border-radius: 10px !important;
             transition: transform 0.16s ease, background-color 0.18s ease, box-shadow 0.18s ease;
         }}
         [data-testid="stBaseButton-primary"]:hover:not(:disabled),
+        button[kind="primary"]:hover:not(:disabled),
         [data-testid="stFormSubmitButton"] button[kind="primary"]:hover:not(:disabled) {{
             background-color: {t['bg_primary_hover']} !important;
             border-color: {t['bg_primary_hover']} !important;
@@ -467,11 +537,26 @@ def apply_theme(theme_mode: str = "Light") -> None:
             box-shadow: 0 6px 18px rgba(37, 99, 235, 0.30);
         }}
         [data-testid="stBaseButton-primary"] *,
-        [data-testid="stFormSubmitButton"] button[kind="primary"] * {{
-            color: #FFFFFF !important;
+        [data-testid="stBaseButton-primary"] p,
+        [data-testid="stBaseButton-primary"] span,
+        [data-testid="stBaseButton-primary"] div,
+        [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"],
+        [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stBaseButton-primary"] [data-testid="stMarkdownContainer"] span,
+        button[kind="primary"] *,
+        button[kind="primary"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stFormSubmitButton"] button[kind="primary"] *,
+        [data-testid="stFormSubmitButton"] button[kind="primary"] [data-testid="stMarkdownContainer"] p {{
+            color: {t['text_on_primary']} !important;
+            -webkit-text-fill-color: {t['text_on_primary']} !important;
+        }}
+        [data-testid="stBaseButton-primary"] svg,
+        button[kind="primary"] svg {{
+            fill: {t['text_on_primary']} !important;
+            color: {t['text_on_primary']} !important;
         }}
         button:disabled {{
-            opacity: 0.48 !important;
+            opacity: 0.56 !important;
             cursor: not-allowed !important;
             transform: none !important;
         }}
@@ -486,8 +571,10 @@ def apply_theme(theme_mode: str = "Light") -> None:
         }}
         [data-testid="stMetricLabel"],
         [data-testid="stMetricLabel"] *,
+        [data-testid="stMetricLabel"] [data-testid="stMarkdownContainer"] p,
         [data-testid="stMetricDelta"] * {{
             color: {t['text_muted']} !important;
+            opacity: 1 !important;
         }}
         [data-testid="stMetricValue"],
         [data-testid="stMetricValue"] * {{
@@ -503,7 +590,8 @@ def apply_theme(theme_mode: str = "Light") -> None:
             color: {t['text_primary']} !important;
         }}
         [data-testid="stExpander"] summary,
-        [data-testid="stExpander"] summary * {{
+        [data-testid="stExpander"] summary *,
+        [data-testid="stExpander"] summary [data-testid="stMarkdownContainer"] p {{
             background-color: transparent !important;
             color: {t['text_primary']} !important;
             fill: {t['text_primary']} !important;
@@ -514,8 +602,12 @@ def apply_theme(theme_mode: str = "Light") -> None:
             border-radius: 12px !important;
             padding: 1rem !important;
         }}
+        [data-testid="stProgress"] *,
+        [data-testid="stProgress"] [data-testid="stMarkdownContainer"] p,
         [data-testid="stSpinner"] *,
-        [data-testid="stToast"] * {{
+        [data-testid="stSpinner"] [data-testid="stMarkdownContainer"] p,
+        [data-testid="stToast"] *,
+        [data-testid="stToast"] [data-testid="stMarkdownContainer"] p {{
             color: {t['text_primary']} !important;
         }}
         [data-testid="stToast"] {{
@@ -552,37 +644,109 @@ def apply_theme(theme_mode: str = "Light") -> None:
             color: {t['text_primary']} !important;
         }}
 
-        /* Alerts */
-        [data-testid="stAlert"],
+        /* Alerts — style outer stAlertContainer directly with solid opaque colors and beat stMarkdownContainer p */
+        [data-testid="stAlert"] {{
+            background-color: transparent !important;
+        }}
         [data-testid="stAlertContainer"] {{
             border-radius: 10px !important;
-            border: 1px solid {t['border']} !important;
-        }}
-        [data-testid="stAlert"] *,
-        [data-testid="stAlertContainer"] *,
-        [data-testid="stAlertTitle"],
-        [data-testid="stAlertContentInfo"] *,
-        [data-testid="stAlertContentWarning"] *,
-        [data-testid="stAlertContentSuccess"] *,
-        [data-testid="stAlertContentError"] *,
-        div[role="alert"] * {{
-            color: {t['text_primary']} !important;
+            opacity: 1 !important;
         }}
         [data-testid="stAlertContentInfo"],
+        [data-testid="stAlertContentWarning"],
+        [data-testid="stAlertContentSuccess"],
+        [data-testid="stAlertContentError"] {{
+            background-color: transparent !important;
+        }}
+
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]),
         div[data-baseweb="notification"][kind="info"] {{
             background-color: {t['alert_info_bg']} !important;
+            border: 1px solid {t['alert_info_border']} !important;
+            color: {t['alert_info_text']} !important;
         }}
-        [data-testid="stAlertContentWarning"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) *,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) [data-testid="stMarkdownContainer"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) [data-testid="stMarkdownContainer"] p,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) [data-testid="stMarkdownContainer"] li,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) [data-testid="stMarkdownContainer"] span,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) [data-testid="stMarkdownContainer"] strong,
+        [data-testid="stAlertContentInfo"] * {{
+            color: {t['alert_info_text']} !important;
+            opacity: 1 !important;
+        }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentInfo"]) [data-testid="stAlertDynamicIcon"] svg {{
+            color: {t['alert_info_icon']} !important;
+            fill: {t['alert_info_icon']} !important;
+        }}
+
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]),
         div[data-baseweb="notification"][kind="warning"] {{
             background-color: {t['alert_warn_bg']} !important;
+            border: 1px solid {t['alert_warn_border']} !important;
+            color: {t['alert_warn_text']} !important;
         }}
-        [data-testid="stAlertContentSuccess"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) *,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) [data-testid="stMarkdownContainer"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) [data-testid="stMarkdownContainer"] p,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) [data-testid="stMarkdownContainer"] li,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) [data-testid="stMarkdownContainer"] span,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) [data-testid="stMarkdownContainer"] strong,
+        [data-testid="stAlertContentWarning"] * {{
+            color: {t['alert_warn_text']} !important;
+            opacity: 1 !important;
+        }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentWarning"]) [data-testid="stAlertDynamicIcon"] svg {{
+            color: {t['alert_warn_icon']} !important;
+            fill: {t['alert_warn_icon']} !important;
+        }}
+
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]),
         div[data-baseweb="notification"][kind="positive"] {{
             background-color: {t['alert_ok_bg']} !important;
+            border: 1px solid {t['alert_ok_border']} !important;
+            color: {t['alert_ok_text']} !important;
         }}
-        [data-testid="stAlertContentError"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) *,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stMarkdownContainer"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stMarkdownContainer"] p,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stMarkdownContainer"] li,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stMarkdownContainer"] span,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stMarkdownContainer"] strong,
+        [data-testid="stAlertContentSuccess"] * {{
+            color: {t['alert_ok_text']} !important;
+            opacity: 1 !important;
+        }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentSuccess"]) [data-testid="stAlertDynamicIcon"] svg {{
+            color: {t['alert_ok_icon']} !important;
+            fill: {t['alert_ok_icon']} !important;
+        }}
+
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]),
         div[data-baseweb="notification"][kind="negative"] {{
             background-color: {t['alert_err_bg']} !important;
+            border: 1px solid {t['alert_err_border']} !important;
+            color: {t['alert_err_text']} !important;
+        }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) *,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) [data-testid="stMarkdownContainer"],
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) [data-testid="stMarkdownContainer"] p,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) [data-testid="stMarkdownContainer"] li,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) [data-testid="stMarkdownContainer"] span,
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) [data-testid="stMarkdownContainer"] strong,
+        [data-testid="stAlertContentError"] * {{
+            color: {t['alert_err_text']} !important;
+            opacity: 1 !important;
+        }}
+        [data-testid="stAlertContainer"]:has([data-testid="stAlertContentError"]) [data-testid="stAlertDynamicIcon"] svg {{
+            color: {t['alert_err_icon']} !important;
+            fill: {t['alert_err_icon']} !important;
+        }}
+
+        [data-testid="stAlertContainer"] [data-testid="stMarkdownContainer"] code {{
+            background-color: {t['code_bg']} !important;
+            color: {t['code_text']} !important;
+            border: 1px solid {t['border']} !important;
         }}
 
         /* Custom Theme-Aware Data Tables */
